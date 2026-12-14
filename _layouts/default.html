@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</title>
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+<style>
+  body {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 0 8px;
+    box-sizing: border-box;
+  }
+</style>
+</head>
+
+<body>
+
+<table>
+  <tr>
+    <td><a href="{{ '/' | relative_url }}"><img src="{{ '/plab.gif' | relative_url }}" alt="Prescience Lab logo"></a></td>
+    <td><br><h1>Prescience Lab</h1>Northwestern University<p></td>
+  </tr>
+</table>
+
+{{ content }}
+
+</body>
+</html>

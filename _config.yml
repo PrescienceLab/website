@@ -1,0 +1,25 @@
+title: Prescience Lab
+
+# Posts go in _posts/YYYY-MM-DD-title.md and are served at /posts/YYYY/MM/DD/title/.
+permalink: /posts/:year/:month/:day/:title/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+kramdown:
+  # Keep straight quotes as they are in the source.
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
