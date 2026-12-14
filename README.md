@@ -27,7 +27,7 @@ The post is served at `/posts/2027/01/15/my-title/`.
 ## Preview locally
 
 ```sh
-nix shell nixpkgs#ruby_3_3
+nix shell nixpkgs#ruby_3_4
 bundle config set --local path vendor/bundle
 bundle install
 bundle exec jekyll serve
