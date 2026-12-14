@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<html>
+  <head>
+    <title>Diffusion: Zero Cost Information Dissemination</title>
+  </head>
+
+  <body>
+    <h1>Diffusion: Zero Cost Information Dissemination</h1>
+
+Packet headers and trailers exhibit considerable coding redundancy
+from both a theoretical and a practical standpoint.  Diffusion
+exploits this redundancy to create an additional communication channel
+between hosts as a by-product of normal packet transfers.  This
+channel is zero cost: the number and size of packets transfered does
+not change.  Dissemination of dynamic resource information is a
+natural user of such a channel.  
+
+   <h2>People</h2>
+    <menu>
+      <li><a href="http://www.cs.northwestern.edu/~pdinda">Peter Dinda</a>
+      <li>Jack Lange
+      <li>Brian Cornell
+    </menu>
+   
+    <h2>Talks</h2>
+    <menu>
+    <li>Exploiting Packet Header Redundancy for Zero Cost Dissemination of Dynamic Resource Information (LCR 2002) (<a href="lcr02-dinda-ipd.ppt">ppt</a>)
+</menu>
+
+
+    <h2>Papers</h2>
+    <menu>
+
+<li>
+B. Cornell, J. Lange, and P. Dinda, <i>An Implementation of Diffusion in the Linux Kernel</i>,
+Technical Report NWU-CS-02-12, Department of Computer Science, 
+Northwestern University, September, 2002.
+(<a href="NWU-CS-02-12.pdf"><b>pdf</b></a>)<p>
+
+<li> P. Dinda, <i>Exploiting Packet Header Redundancy for Zero Cost Dissemination of Dynamic Resource Information</i>, Proceedings of the 6th Workshop on Languages, Compilers, and Run-time Systems for Scalable Computers, Washington, DC, 2002, TO APPEAR. (<a href="lcr02-dinda-ipd-final.pdf">pdf</a>)<p>
+</menu>
+
+      <h2> SpyTalk Demo </h2>
+
+    SpyTalk allows users (spies) to communicate surreptitiously using
+    Diffusion techniques.  SpyTalk looks like the <a
+    href="http://www.utexas.edu/cc/faqs/unix/Talk-using.html">Unix
+    talk program</a>, the great grand-daddy of all instant messaging
+    programs.  In addition to user messages, SpyTalk hosts exchange
+    load information.  <p>
+
+    The following screen shot shows a typical SpyTalk screen.  In this
+    example, SpyTalk data is being piggybacked on existing IP packets
+    traveling between the two hosts.  No additional packets are being
+    sent and no packets are enlarged.  The necessary packet stream is
+    being provided by having one of the two hosts repeatedly ping the
+    other. However, any IP packets traveling between the hosts could provide 
+    SpyTalk's surreptitious communication channel.  <p>
+
+
+    <center><img src="SpyTalk.png"></center><p>
+
+    The Diffusion techniques are implemented as a pair of Linux kernel
+    modules that export send and receive interfaces via the /proc
+    filesystem.  SpyTalk itself is implemented as a Perl program that
+    sends and receives using the /proc interfaces.  SpyTalk was
+    written by Brian Cornell.  The Diffusion Modules were written by
+    Brian and Jack Lange.<p>
+
+    <h2> LoadBanner Demo </h2>
+
+    The LoadBanner client shows the current load of all hosts on the
+    local area network that are running the LoadBanner server.  The
+    LoadBanner server piggybacks load measurements on ARP request
+    packets.  A host broadcasts an ARP request to the network whenever
+    it needs to send a packet and has no ARP entry in its cache for
+    the destination address. ARP entries expire from the cache after
+    some time. Because ARP requests are broadcast, all the hosts on
+    the LAN see them.  The hosts running the LoadBanner client extract
+    the load information and display it.  As with SpyTalk, the packet
+    editing takes place in the Diffusion kernel modules which the
+    LoadBanner client and server talk to via /proc interfaces.
+
+
+    <h2>Codes</h2> 
+
+The Linux implementation of Diffusion, which includes kernel
+modifications, kernel modules, the /proc interface, the C API,
+SpyTalk, and LoadBanner is available.  
+<menu>
+  <li> <a href="diffusion-0.9.tgz">Diffusion Version 0.9</a>
+</menu>
+
+   <h3>Acknowledgement</h3>
+
+    This material is based upon work supported by the National Science
+    Foundation under Grant No. ANI-0093221, including a Research
+    Experience for Undergraduates (REU) Supplement. Any opinions,
+    findings and conclusions or recommendations expressed in this
+    material are those of the author(s) and do not necessarily reflect
+    the views of the National Science Foundation (NSF).
+
+
+
+    <hr>
+    <address><a href="mailto:pdinda@cs.northwestern.edu">Peter Dinda</a></address>
+<!-- Created: Wed Dec  6 15:10:54 CST 2000 -->
+<!-- hhmts start -->
+Last modified: Mon Jul 17 13:51:30 CDT 2006
+<!-- hhmts end -->
+
+<script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+</script>
+<script type="text/javascript">
+_uacct = "UA-318988-4";
+urchinTracker();
+</script>
+
+  </body>
+</html>
